@@ -1,17 +1,29 @@
 package ru.bulgakov.webshop.test;
 
-import com.codeborne.selenide.Selenide;
 import net.datafaker.Faker;
-import org.junit.jupiter.api.AfterEach;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+
+import org.junit.jupiter.api.Timeout;
+import ru.bulgakov.webshop.TestBase;
 import ru.bulgakov.webshop.pages.WsWelcomePage;
 
-import static com.codeborne.selenide.Selenide.*;
+import java.util.concurrent.TimeUnit;
 
-public class RegistrationTest {
+import static com.codeborne.selenide.Selenide.open;
+
+
+public class RegistrationTest extends TestBase {
+
     private static final Faker faker = new Faker();
 
+    @Timeout(value = 30, unit = TimeUnit.SECONDS)
     @Test
+    @Tag("registration")
+    @Tag("positive")
+    @DisplayName("Успешная регистрация")
     void registrationTest() {
         String password = faker.harryPotter().character() + faker.number().positive();
         String email = faker.internet().emailAddress();
@@ -28,11 +40,5 @@ public class RegistrationTest {
                 .submitRegistration()
                 .checkRegistrationCompleted()
                 .checkUserLoggedIn(email);
-    }
-
-    @AfterEach
-    void clearBrowser() {
-        Selenide.clearBrowserCookies();
-        Selenide.clearBrowserLocalStorage();
     }
 }

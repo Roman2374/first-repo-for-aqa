@@ -16,5 +16,4 @@ public class WsDesktopPage {
 
         return new WsOwnCheapComputerPage();
     }
-
 }
