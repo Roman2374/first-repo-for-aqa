@@ -2,17 +2,24 @@ package ru.bulgakov.webshop.test;
 
 import com.codeborne.selenide.Selenide;
 import net.datafaker.Faker;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvFileSource;
+
+import ru.bulgakov.webshop.TestBase;
 import ru.bulgakov.webshop.pages.WsRegistrationPage;
 import ru.bulgakov.webshop.pages.WsWelcomePage;
 
-import static com.codeborne.selenide.Selenide.*;
+
+import java.util.concurrent.TimeUnit;
+
+import static com.codeborne.selenide.Selenide.open;
 import static ru.bulgakov.webshop.config.Config.WEB_REGISTRATION_URL;
 import static ru.bulgakov.webshop.config.Config.WEB_SHOP_URL;
 
-public class LoginTest {
+public class LoginTest extends TestBase {
+
     private static final Faker faker = new Faker();
     private String password;
     private String email;
@@ -29,9 +36,15 @@ public class LoginTest {
                         email,
                         password)
                 .checkUserLoggedIn(email);
+
+        Selenide.clearBrowserCookies();
     }
 
+    @Timeout(value = 30, unit = TimeUnit.SECONDS)
     @Test
+    @Tag("login")
+    @Tag("positive")
+    @DisplayName("Успешный логин")
     void successLoginTest() {
         open(WEB_SHOP_URL, WsWelcomePage.class)
                 .openLogin()
@@ -43,9 +56,19 @@ public class LoginTest {
                 .checkUserLoggedIn(email);
     }
 
-    @AfterEach
-    void clearBrowser() {
-        Selenide.clearBrowserCookies();
-        Selenide.clearBrowserLocalStorage();
+    @Timeout(value = 30, unit = TimeUnit.SECONDS)
+    @ParameterizedTest
+    @Tag("login")
+    @Tag("negative")
+    @DisplayName("Логин - некорректные email")
+    @CsvFileSource(resources = "/email.csv")
+    void invalidEmailLoginTest(String email) {
+        open(WEB_SHOP_URL, WsWelcomePage.class)
+                .openLogin()
+                .verifyLoginOpened()
+                .enterEmail(email)
+                .enterPassword(password)
+                .verifyEmailValidationErrorAppear()
+                .submitLogin();
     }
 }

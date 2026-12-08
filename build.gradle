@@ -15,3 +15,33 @@ dependencies {
 test {
     useJUnitPlatform()
 }
+
+task positiveTest(type: Test) {
+    useJUnitPlatform {
+        includeTags "positive"
+    }
+}
+
+task loginTest(type: Test) {
+    useJUnitPlatform {
+        includeTags "login"
+    }
+}
+
+task negativeTest(type: Test) {
+    useJUnitPlatform {
+        includeTags "negative"
+    }
+}
+
+task registrationTest(type: Test) {
+    useJUnitPlatform {
+        includeTags "registration"
+    }
+}
+
+task cartTest(type: Test) {
+    useJUnitPlatform {
+        includeTags "cart"
+    }
+}

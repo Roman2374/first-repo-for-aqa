@@ -4,6 +4,7 @@ import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 
 import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
 
@@ -14,6 +15,7 @@ public class WsLoginPage {
     private final SelenideElement rememberMeInput = $("input#RememberMe");
     private final SelenideElement submitLoginInput = $("input.login-button");
     private final ElementsCollection headerLinks = $$("div.header-links ul li a");
+    private final SelenideElement fieldValidationEmailError = $("span.field-validation-error");
 
     public WsLoginPage verifyLoginOpened() {
         pageTitle.shouldHave(text("Welcome, Please Sign In!"));
@@ -41,6 +43,12 @@ public class WsLoginPage {
 
     public WsLoginPage submitLogin() {
         submitLoginInput.click();
+
+        return this;
+    }
+
+    public WsLoginPage verifyEmailValidationErrorAppear() {
+        fieldValidationEmailError.shouldBe(visible);
 
         return this;
     }

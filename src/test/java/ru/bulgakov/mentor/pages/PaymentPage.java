@@ -6,7 +6,7 @@ import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;
 
 public class PaymentPage {
-    private final SelenideElement priceOfMentor = $("div.css-nzt0y9 h3");
+    private final SelenideElement priceOfMentor = $("div.css-u6izyw h3");
 
     public PaymentPage priceOfMentoring(String price) {
         priceOfMentor.shouldHave(text(price));
