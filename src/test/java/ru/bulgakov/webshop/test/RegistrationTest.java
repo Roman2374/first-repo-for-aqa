@@ -1,5 +1,6 @@
 package ru.bulgakov.webshop.test;
 
+import io.qameta.allure.*;
 import net.datafaker.Faker;
 
 import org.junit.jupiter.api.DisplayName;
@@ -13,6 +14,7 @@ import ru.bulgakov.webshop.pages.WsWelcomePage;
 import java.util.concurrent.TimeUnit;
 
 import static com.codeborne.selenide.Selenide.open;
+import static io.qameta.allure.SeverityLevel.CRITICAL;
 
 
 public class RegistrationTest extends TestBase {
@@ -21,9 +23,16 @@ public class RegistrationTest extends TestBase {
 
     @Timeout(value = 30, unit = TimeUnit.SECONDS)
     @Test
+    @DisplayName("Успешная регистрация")
+    @Owner("Roman")
     @Tag("registration")
     @Tag("positive")
-    @DisplayName("Успешная регистрация")
+    @Severity(CRITICAL)
+    @Epic("Авторизация")
+    @Feature("Регистрация")
+    @Story("Регистрация нового пользователя")
+    @Link(name = "TASK-120", url = "https://zephyr.com/")
+    @Description("Создаем нового пользователя со случайными данными через интерфейс")
     void registrationTest() {
         String password = faker.harryPotter().character() + faker.number().positive();
         String email = faker.internet().emailAddress();

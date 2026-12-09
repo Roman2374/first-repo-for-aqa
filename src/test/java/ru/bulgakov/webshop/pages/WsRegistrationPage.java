@@ -2,6 +2,7 @@ package ru.bulgakov.webshop.pages;
 
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
+import io.qameta.allure.Step;
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;
@@ -19,6 +20,7 @@ public class WsRegistrationPage {
     private final SelenideElement resultText = $("div.result");
     private final ElementsCollection headerLinks = $$("div.header-links ul li a");
 
+    @Step("Регистрация нового пользователя")
     public WsRegistrationPage register(String firstName, String lastName, String email, String password) {
         verifyRegistrationOpened()
                 .selectMaleGenger()
@@ -33,60 +35,70 @@ public class WsRegistrationPage {
         return this;
     }
 
+    @Step("Проверка открытия страницы регистрации")
     public WsRegistrationPage verifyRegistrationOpened() {
         pageTitle.shouldHave(text("Register"));
 
         return this;
     }
 
+    @Step("Клик на чекбокс выбора пола - мужчина")
     public WsRegistrationPage selectMaleGenger() {
         maleGenderRadio.click();
 
         return this;
     }
 
+    @Step("Ввод имени - {firstName}")
     public WsRegistrationPage enterFirstName(String firstName) {
         firstNameInput.setValue(firstName);
 
         return this;
     }
 
+    @Step("Ввод фамилии - {lastName}")
     public WsRegistrationPage enterLastName(String lastName) {
         lastNameInput.setValue(lastName);
 
         return this;
     }
 
+    @Step("Ввод email - {email}")
     public WsRegistrationPage enterEmail(String email) {
         emailInput.setValue(email);
 
         return this;
     }
 
+    @Step("Ввод пароля - {password}")
     public WsRegistrationPage enterPassword(String password) {
         passwordInput.setValue(password);
 
         return this;
     }
 
+    @Step("Ввод пароля повторно - {password}")
     public WsRegistrationPage enterConfirmPassword(String password) {
         confirmPasswordInput.setValue(password);
 
         return this;
     }
 
+    @Step("Клик на подтверждение регистрации")
     public WsRegistrationPage submitRegistration() {
         submitRegistrationButton.click();
 
         return this;
     }
 
+    @Step("Проверка появления текста об успешной регистрации")
     public WsRegistrationPage checkRegistrationCompleted() {
         resultText.shouldHave(text("Your registration completed"));
 
         return this;
     }
 
+    @Step("Проверка залогиненного пользователя по email - {email}")
     public WsRegistrationPage checkUserLoggedIn(String email) {
         headerLinks.get(0).shouldHave(text(email));
 

@@ -1,5 +1,6 @@
 package ru.bulgakov.webshop.test;
 
+import io.qameta.allure.*;
 import org.junit.jupiter.api.*;
 
 import ru.bulgakov.webshop.TestBase;
@@ -10,6 +11,7 @@ import ru.bulgakov.webshop.steps.AuthSteps;
 import java.util.concurrent.TimeUnit;
 
 import static com.codeborne.selenide.Selenide.open;
+import static io.qameta.allure.SeverityLevel.CRITICAL;
 import static ru.bulgakov.webshop.config.Config.WEB_SHOP_URL;
 import static ru.bulgakov.webshop.pages.WsWelcomePage.WEB_TOPMENU_COMPUTERS;
 
@@ -24,9 +26,16 @@ public class CartTest extends TestBase {
 
     @Timeout(value = 30, unit = TimeUnit.SECONDS)
     @Test
-    @Tag("positive")
+    @DisplayName("Добавление дешевого ПК в корзину с параметрами")
+    @Owner("Roman")
     @Tag("card")
-    @DisplayName("Добавление дешевого ПК в корзину: 2 процессор, 2 ОЗУ, 2 HDD, 2 пк в корзине")
+    @Tag("positive")
+    @Severity(CRITICAL)
+    @Epic("Корзина")
+    @Feature("Добавление в корзину")
+    @Story("Успешное добавление дешевого ПК в корзину")
+    @Link(name = "TASK-122", url = "https://zephyr.com/")
+    @Description("Добавление дешевого ПК в корзину: 2 процессор, 2 ОЗУ, 2 HDD, 2 пк в корзине")
     void addItemToCardTest() {
         WsOwnCheapComputerPage productPage =
                 open(WEB_SHOP_URL, WsWelcomePage.class)
@@ -56,11 +65,16 @@ public class CartTest extends TestBase {
     @Disabled("Выключили по фану")
     @Timeout(value = 30, unit = TimeUnit.SECONDS)
     @Test
-    @Tag("positive")
-    @Tag("card")
     @DisplayName("Очень важный тест")
+    @Owner("Roman")
+    @Tag("card")
+    @Tag("positive")
+    @Severity(CRITICAL)
+    @Story("Проверка кое-чего ОЧЕНЬ важного")
+    @Link(name = "TASK-1337", url = "https://zephyr.com/")
+    @Description("Уверенное описание невероятно важной проверки для очень важного проекта")
     void top1test() {
-
+        // нереально важный код
     }
     // т.к. тут большое потенциальное покрытие из-за вариций выбора всех комплектующих, то можно наспамить еще кучу тестов
 }

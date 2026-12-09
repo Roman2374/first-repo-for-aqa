@@ -1,24 +1,34 @@
 package ru.bulgakov.mentor.qa;
 
+import io.qameta.allure.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
-import ru.bulgakov.mentor.pages.WelcomeMentorPage;
-import ru.bulgakov.mentor.pages.WikipediaPage;
+import ru.bulgakov.mentor.pages.mentorPage.WelcomeMentorPage;
+import ru.bulgakov.mentor.pages.mentorPage.WikipediaPage;
 import ru.bulgakov.webshop.TestBase;
 
 import java.util.concurrent.TimeUnit;
 
 import static com.codeborne.selenide.Selenide.open;
+import static io.qameta.allure.SeverityLevel.CRITICAL;
 
 
 public class QaTest extends TestBase {
 
     @Timeout(value = 30, unit = TimeUnit.SECONDS)
     @Test
-    @Tag("positive")
     @DisplayName("Цена обучения - 47 000 рублей")
+    @Owner("Roman")
+    @Tag("mentor page")
+    @Tag("positive")
+    @Severity(CRITICAL)
+    @Epic("Страница приобретения менторства")
+    @Feature("Проверка цены менторства")
+    @Story("Проверка цены на обучение")
+    @Link(name = "TASK-123", url = "https://zephyr.com/")
+    @Description("С главной страницы ментора переходим на страницу с информацией о стоимости обучения")
     void mentoringPriceShouldBe47000Test() {
 
         open("https://ivanbulgakovqa.ru/", WelcomeMentorPage.class)
@@ -30,8 +40,16 @@ public class QaTest extends TestBase {
 
     @Timeout(value = 30, unit = TimeUnit.SECONDS)
     @Test
-    @Tag("positive")
     @DisplayName("Страница Римской империи открывается")
+    @Owner("Roman")
+    @Tag("page of wikipedia")
+    @Tag("positive")
+    @Severity(CRITICAL)
+    @Epic("Страницы wikipedia")
+    @Feature("Открытие страниц wikipedia с главном страницы")
+    @Story("Проверка открытия страницы Римской империи")
+    @Link(name = "TASK-124", url = "https://zephyr.com/")
+    @Description("Вводим в поиск на главной wikipedia и переходим на страницу Римской империи")
     void myFirstTest() {
         open("https://www.wikipedia.org/", WikipediaPage.class)
                 .setValueInSearch("Рим")
