@@ -49,8 +49,6 @@ public class LoginTest extends TestBase {
         @Test
         @DisplayName("Успешный логин")
         @Owner("Roman")
-        @Tag("login")
-        @Tag("positive")
         @Severity(CRITICAL)
         @Epic("Авторизация")
         @Feature("Логин")
@@ -72,8 +70,6 @@ public class LoginTest extends TestBase {
     @Timeout(value = TIMEOUT_DEFAULT, unit = TimeUnit.SECONDS)
     @ParameterizedTest(name = "Авторизация с невалидным email: {0}")
     @Owner("Roman")
-    @Tag("login")
-    @Tag("negative")
     @Severity(CRITICAL)
     @Epic("Авторизация")
     @Feature("Логин")

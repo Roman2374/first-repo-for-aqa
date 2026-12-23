@@ -40,34 +40,30 @@ tasks.withType(Test).configureEach {
 
 test {
     useJUnitPlatform()
+    systemProperties(System.getProperties())
 }
 
-task positiveTest(type: Test) {
+task uiTest(type: Test) {
     useJUnitPlatform {
-        includeTags "positive"
+        def tag = System.getProperty("tag")
+        if (tag != null && !tag.isBlank()) {
+            includeTags("UI & ${tag}")
+        } else {
+            includeTags("UI")
+        }
     }
+    systemProperties(System.getProperties())
 }
 
-task loginTest(type: Test) {
-    useJUnitPlatform {
-        includeTags "login"
-    }
-}
 
-task negativeTest(type: Test) {
+task apiTest(type: Test) {
     useJUnitPlatform {
-        includeTags "negative"
+        def tag = System.getProperty("tag")
+        if (tag != null && !tag.isBlank()) {
+            includeTags("API & ${tag}")
+        } else {
+            includeTags("API")
+        }
     }
-}
-
-task registrationTest(type: Test) {
-    useJUnitPlatform {
-        includeTags "registration"
-    }
-}
-
-task cartTest(type: Test) {
-    useJUnitPlatform {
-        includeTags "cart"
-    }
+    systemProperties(System.getProperties())
 }

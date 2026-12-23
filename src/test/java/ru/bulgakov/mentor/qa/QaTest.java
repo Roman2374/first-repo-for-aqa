@@ -2,7 +2,6 @@ package ru.bulgakov.mentor.qa;
 
 import io.qameta.allure.*;
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 import ru.bulgakov.mentor.pages.mentorPage.WelcomeMentorPage;
@@ -22,8 +21,6 @@ public class QaTest extends TestBase {
     @Test
     @DisplayName("Цена обучения - 47 000 рублей")
     @Owner("Roman")
-    @Tag("mentor page")
-    @Tag("positive")
     @Severity(CRITICAL)
     @Epic("Страница приобретения менторства")
     @Feature("Проверка цены менторства")
@@ -43,8 +40,6 @@ public class QaTest extends TestBase {
     @Test
     @DisplayName("Страница Римской империи открывается")
     @Owner("Roman")
-    @Tag("page of wikipedia")
-    @Tag("positive")
     @Severity(CRITICAL)
     @Epic("Страницы wikipedia")
     @Feature("Открытие страниц wikipedia с главном страницы")

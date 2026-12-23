@@ -4,7 +4,6 @@ import io.qameta.allure.*;
 import net.datafaker.Faker;
 
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
@@ -26,8 +25,6 @@ public class RegistrationTest extends TestBase {
     @Test
     @DisplayName("Успешная регистрация")
     @Owner("Roman")
-    @Tag("registration")
-    @Tag("positive")
     @Severity(CRITICAL)
     @Epic("Авторизация")
     @Feature("Регистрация")
