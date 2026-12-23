@@ -29,6 +29,7 @@ public class CartTest extends TestBase {
     @Test
     @DisplayName("Добавление дешевого ПК в корзину с параметрами")
     @Owner("Roman")
+    @Tags({@Tag("UI"), @Tag("positive"), @Tag("cart")})
     @Severity(CRITICAL)
     @Epic("Корзина")
     @Feature("Добавление в корзину")
@@ -66,6 +67,7 @@ public class CartTest extends TestBase {
     @Test
     @DisplayName("Очень важный тест")
     @Owner("Roman")
+    @Tags({@Tag("UI"), @Tag("positive"), @Tag("cart")})
     @Severity(CRITICAL)
     @Story("Проверка кое-чего ОЧЕНЬ важного")
     @Link(name = "TASK-1337", url = "https://zephyr.com/")
