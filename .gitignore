@@ -45,3 +45,6 @@ bin/
 ### Local secrets and machine-specific configs ###
 src/test/resources/config/remote.properties
 src/test/resources/config/local.properties
+
+### Local documentation ###
+*.md
