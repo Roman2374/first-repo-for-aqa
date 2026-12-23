@@ -14,11 +14,11 @@ import ru.bulgakov.webshop.pages.WsLoginPage;
 import ru.bulgakov.webshop.pages.WsRegistrationPage;
 import ru.bulgakov.webshop.pages.WsWelcomePage;
 
-
 import java.util.concurrent.TimeUnit;
 
 import static com.codeborne.selenide.Selenide.open;
 import static io.qameta.allure.SeverityLevel.CRITICAL;
+import static ru.bulgakov.webshop.TestBase.TIMEOUT_DEFAULT;
 import static ru.bulgakov.webshop.config.Config.*;
 
 public class LoginTest extends TestBase {
@@ -45,7 +45,7 @@ public class LoginTest extends TestBase {
             Selenide.clearBrowserCookies();
         }
 
-        @Timeout(value = 30, unit = TimeUnit.SECONDS)
+        @Timeout(value = TIMEOUT_DEFAULT, unit = TimeUnit.SECONDS)
         @Test
         @DisplayName("Успешный логин")
         @Owner("Roman")
@@ -69,7 +69,7 @@ public class LoginTest extends TestBase {
         }
     }
 
-    @Timeout(value = 30, unit = TimeUnit.SECONDS)
+    @Timeout(value = TIMEOUT_DEFAULT, unit = TimeUnit.SECONDS)
     @ParameterizedTest(name = "Авторизация с невалидным email: {0}")
     @Owner("Roman")
     @Tag("login")

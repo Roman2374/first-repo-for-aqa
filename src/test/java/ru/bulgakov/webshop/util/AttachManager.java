@@ -1,14 +1,19 @@
 package ru.bulgakov.webshop.util;
 
+import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.WebDriverRunner;
 import io.qameta.allure.Attachment;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
+import ru.bulgakov.webshop.config.Config;
 
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
+import static com.codeborne.selenide.Selenide.sessionId;
 import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 import static org.openqa.selenium.logging.LogType.BROWSER;
 
@@ -37,7 +42,32 @@ public class AttachManager {
             }
             return String.join("\n", logs);
         } catch (Exception e) {
-            return "Unable to get browser console logs: " + e.getMessage();
+            return "Unable to get browser con sole logs: " + e.getMessage();
         }
+    }
+
+    @Attachment(value = "Video", type = "text/html", fileExtension = ".html")
+    public static String addVideo() {
+        return "<html><body><video width='100%' height='100%' controls autoplay><source src='"
+                + getVideoUrl()
+                + "' type='video/mp4'></video></body></html>";
+    }
+
+    private static URL getVideoUrl() {
+        String videoUrl = Configuration.remote.replace("/wd/hub", "") + "/video/" + sessionId() + ".mp4";
+
+        try {
+            return new URL(videoUrl);
+        } catch (MalformedURLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public static void addVideoIfRemote() {
+        if (!Config.isRemote()) {
+            return;
+        }
+        addVideo();
     }
 }

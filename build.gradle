@@ -30,6 +30,12 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testImplementation 'com.codeborne:selenide:7.13.0'
     testImplementation 'net.datafaker:datafaker:2.7.0'
+    testImplementation 'org.aeonbits.owner:owner:1.0.12'
+}
+
+tasks.withType(Test).configureEach {
+    systemProperties System.getProperties()
+    systemProperty 'run', System.getProperty('run', 'remote')
 }
 
 test {

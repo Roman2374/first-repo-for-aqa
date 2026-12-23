@@ -13,11 +13,12 @@ import java.util.concurrent.TimeUnit;
 
 import static com.codeborne.selenide.Selenide.open;
 import static io.qameta.allure.SeverityLevel.CRITICAL;
+import static ru.bulgakov.webshop.TestBase.TIMEOUT_DEFAULT;
 
 
 public class QaTest extends TestBase {
 
-    @Timeout(value = 30, unit = TimeUnit.SECONDS)
+    @Timeout(value = TIMEOUT_DEFAULT, unit = TimeUnit.SECONDS)
     @Test
     @DisplayName("Цена обучения - 47 000 рублей")
     @Owner("Roman")
@@ -38,7 +39,7 @@ public class QaTest extends TestBase {
                 .priceOfMentoring("₽ 47 000");
     }
 
-    @Timeout(value = 30, unit = TimeUnit.SECONDS)
+    @Timeout(value = TIMEOUT_DEFAULT, unit = TimeUnit.SECONDS)
     @Test
     @DisplayName("Страница Римской империи открывается")
     @Owner("Roman")

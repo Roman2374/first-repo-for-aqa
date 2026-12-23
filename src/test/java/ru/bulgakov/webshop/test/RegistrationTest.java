@@ -6,8 +6,8 @@ import net.datafaker.Faker;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-
 import org.junit.jupiter.api.Timeout;
+
 import ru.bulgakov.webshop.TestBase;
 import ru.bulgakov.webshop.pages.WsWelcomePage;
 
@@ -15,13 +15,14 @@ import java.util.concurrent.TimeUnit;
 
 import static com.codeborne.selenide.Selenide.open;
 import static io.qameta.allure.SeverityLevel.CRITICAL;
+import static ru.bulgakov.webshop.TestBase.TIMEOUT_DEFAULT;
 
 
 public class RegistrationTest extends TestBase {
 
     private static final Faker faker = new Faker();
 
-    @Timeout(value = 30, unit = TimeUnit.SECONDS)
+    @Timeout(value = TIMEOUT_DEFAULT, unit = TimeUnit.SECONDS)
     @Test
     @DisplayName("Успешная регистрация")
     @Owner("Roman")

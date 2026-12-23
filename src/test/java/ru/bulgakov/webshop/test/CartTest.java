@@ -12,6 +12,7 @@ import java.util.concurrent.TimeUnit;
 
 import static com.codeborne.selenide.Selenide.open;
 import static io.qameta.allure.SeverityLevel.CRITICAL;
+import static ru.bulgakov.webshop.TestBase.TIMEOUT_DEFAULT;
 import static ru.bulgakov.webshop.config.Config.WEB_SHOP_URL;
 import static ru.bulgakov.webshop.pages.WsWelcomePage.WEB_TOPMENU_COMPUTERS;
 
@@ -24,7 +25,7 @@ public class CartTest extends TestBase {
         authSteps.registerNewUser();
     }
 
-    @Timeout(value = 30, unit = TimeUnit.SECONDS)
+    @Timeout(value = TIMEOUT_DEFAULT, unit = TimeUnit.SECONDS)
     @Test
     @DisplayName("Добавление дешевого ПК в корзину с параметрами")
     @Owner("Roman")
@@ -63,7 +64,7 @@ public class CartTest extends TestBase {
     }
 
     @Disabled("Выключили по фану")
-    @Timeout(value = 30, unit = TimeUnit.SECONDS)
+    @Timeout(value = TIMEOUT_DEFAULT, unit = TimeUnit.SECONDS)
     @Test
     @DisplayName("Очень важный тест")
     @Owner("Roman")
