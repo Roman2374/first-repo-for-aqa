@@ -10,7 +10,7 @@ import static com.codeborne.selenide.Selenide.$$;
 
 public class WikipediaPage {
     private final SelenideElement searchInput = $("#searchInput");
-    private final ElementsCollection dropdown = $$(".suggestions-dropdown a h3");
+    private final ElementsCollection dropdown = $$(".cdx-menu-item");
     private final SelenideElement firstHeading = $("#firstHeading");
 
     @Step("Установка значения в поиске")

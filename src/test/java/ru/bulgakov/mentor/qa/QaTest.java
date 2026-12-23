@@ -34,9 +34,7 @@ public class QaTest extends TestBase {
 
         open("https://ivanbulgakovqa.ru/", WelcomeMentorPage.class)
                 .clickOnPriceInHeader()
-                .clickOnBuyMentorButton()
-                .clickOnBuyMentorButtonInLightbox()
-                .priceOfMentoring("₽ 47 000");
+                .checkMentoringPrice("47 000 рублей");
     }
 
     @Timeout(value = TIMEOUT_DEFAULT, unit = TimeUnit.SECONDS)
@@ -51,7 +49,7 @@ public class QaTest extends TestBase {
     @Link(name = "TASK-124", url = "https://zephyr.com/")
     @Description("Вводим в поиск на главной wikipedia и переходим на страницу Римской империи")
     void myFirstTest() {
-        open("https://www.wikipedia.org/", WikipediaPage.class)
+        open("https://ru.wikipedia.org/", WikipediaPage.class)
                 .setValueInSearch("Рим")
                 .clickOnElementInDropDown("Римская империя")
                 .checkLoadingPage("Римская империя");

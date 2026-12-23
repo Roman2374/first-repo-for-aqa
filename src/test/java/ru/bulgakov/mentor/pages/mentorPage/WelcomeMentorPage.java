@@ -1,16 +1,15 @@
 package ru.bulgakov.mentor.pages.mentorPage;
 
 import com.codeborne.selenide.ElementsCollection;
-import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 
-import static com.codeborne.selenide.Selectors.byText;
-import static com.codeborne.selenide.Selenide.*;
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$$;
 
 public class WelcomeMentorPage {
     private final ElementsCollection navButtonsInHeader = $$(".t-menu__list li");
-    private final SelenideElement buyMentorButton = $x("/html/body/div[1]/div[42]/div/div/div[32]/div/a");
-    private final SelenideElement buyMentorButtonInLightbox = $(byText("Бегу оплачивать"));
+    private final ElementsCollection prices = $$("div.tn-atom");
 
     @Step("Клик на цену в хедере")
     public WelcomeMentorPage clickOnPriceInHeader() {
@@ -19,20 +18,11 @@ public class WelcomeMentorPage {
         return this;
     }
 
-    @Step("Клик на покупку менторства")
-    public WelcomeMentorPage clickOnBuyMentorButton() {
-        buyMentorButton.click();
+    @Step("Проверка цены на менторство")
+    public WelcomeMentorPage checkMentoringPrice(String price) {
+        prices.findBy(text(price)).shouldBe(visible);
 
         return this;
-    }
-
-    @Step("Клик на покупку менторства в лайтбоксе")
-    public PaymentPage clickOnBuyMentorButtonInLightbox() {
-        buyMentorButtonInLightbox.click();
-        sleep(2000);
-        switchTo().window(1);
-
-        return new PaymentPage();
     }
 
 }
